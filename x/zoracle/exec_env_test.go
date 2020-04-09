@@ -1,4 +1,4 @@
-package zoracle
+package oracle
 
 import (
 	"testing"
@@ -7,8 +7,8 @@ import (
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	"github.com/stretchr/testify/require"
 
-	keep "github.com/bandprotocol/bandchain/chain/x/zoracle/keeper"
-	"github.com/bandprotocol/bandchain/chain/x/zoracle/types"
+	keep "github.com/bandprotocol/bandchain/chain/x/oracle/keeper"
+	"github.com/bandprotocol/bandchain/chain/x/oracle/types"
 )
 
 func TestNewExecutionEnvironment(t *testing.T) {

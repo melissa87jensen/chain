@@ -1,14 +1,14 @@
-package zoracle
+package oracle
 
 import (
-	"github.com/bandprotocol/bandchain/chain/x/zoracle/types"
+	"github.com/bandprotocol/bandchain/chain/x/oracle/types"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	abci "github.com/tendermint/tendermint/abci/types"
 )
 
-// GenesisState is the zoracle state that must be provided at genesis.
+// GenesisState is the oracle state that must be provided at genesis.
 type GenesisState struct {
-	Params        types.Params         `json:"params" yaml:"params"` // module level parameters for zoracle
+	Params        types.Params         `json:"params" yaml:"params"` // module level parameters for oracle
 	DataSources   []types.DataSource   `json:"data_sources"  yaml:"data_sources"`
 	OracleScripts []types.OracleScript `json:"oracle_scripts"  yaml:"oracle_scripts"`
 }
