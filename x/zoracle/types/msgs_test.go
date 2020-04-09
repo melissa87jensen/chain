@@ -113,7 +113,7 @@ func TestMsgRequestDataGetSignBytes(t *testing.T) {
 	msg := NewMsgRequestData(1, []byte("calldata"), 10, 5, 100, 5000, 10000, sender)
 	res := msg.GetSignBytes()
 
-	expected := `{"type":"zoracle/Request","value":{"calldata":"Y2FsbGRhdGE=","executeGas":"10000","expiration":"100","oracleScriptID":"1","prepareGas":"5000","requestedValidatorCount":"10","sender":"band1wdjkuer9wgvz7c4y","sufficientValidatorCount":"5"}}`
+	expected := `{"type":"oracle/Request","value":{"calldata":"Y2FsbGRhdGE=","executeGas":"10000","expiration":"100","oracleScriptID":"1","prepareGas":"5000","requestedValidatorCount":"10","sender":"band1wdjkuer9wgvz7c4y","sufficientValidatorCount":"5"}}`
 
 	require.Equal(t, expected, string(res))
 }
@@ -171,7 +171,7 @@ func TestMsgReportDataGetSignBytes(t *testing.T) {
 	msg := NewMsgReportData(requestID, data, validator, reporter)
 	res := msg.GetSignBytes()
 
-	expected := `{"type":"zoracle/Report","value":{"dataSet":[{"data":"ZGF0YTE=","exitCode":1,"externalDataID":"1"},{"data":"ZGF0YTI=","exitCode":2,"externalDataID":"2"}],"reporter":"band1hq8j5h0h64csk9tz95df783cxr0dt0dg3jw4p0","requestID":"3","validator":"bandvaloper1hq8j5h0h64csk9tz95df783cxr0dt0dgay2kyy"}}`
+	expected := `{"type":"oracle/Report","value":{"dataSet":[{"data":"ZGF0YTE=","exitCode":1,"externalDataID":"1"},{"data":"ZGF0YTI=","exitCode":2,"externalDataID":"2"}],"reporter":"band1hq8j5h0h64csk9tz95df783cxr0dt0dg3jw4p0","requestID":"3","validator":"bandvaloper1hq8j5h0h64csk9tz95df783cxr0dt0dgay2kyy"}}`
 
 	require.Equal(t, expected, string(res))
 }
@@ -252,7 +252,7 @@ func TestMsgCreateDataSourceGetSignBytes(t *testing.T) {
 	msg := NewMsgCreateDataSource(owner, "data_source_1", "description", fee, []byte("executable"), sender)
 	res := msg.GetSignBytes()
 
-	expected := `{"type":"zoracle/CreateDataSource","value":{"description":"description","executable":"ZXhlY3V0YWJsZQ==","fee":[{"amount":"10","denom":"uband"}],"name":"data_source_1","owner":"band1damkuetjcw3c0d","sender":"band1wdjkuer9wgvz7c4y"}}`
+	expected := `{"type":"oracle/CreateDataSource","value":{"description":"description","executable":"ZXhlY3V0YWJsZQ==","fee":[{"amount":"10","denom":"uband"}],"name":"data_source_1","owner":"band1damkuetjcw3c0d","sender":"band1wdjkuer9wgvz7c4y"}}`
 
 	require.Equal(t, expected, string(res))
 }
@@ -338,7 +338,7 @@ func TestMsgEditDataSourceGetSignBytes(t *testing.T) {
 	msg := NewMsgEditDataSource(1, owner, name, description, fee, []byte("executable"), sender)
 	res := msg.GetSignBytes()
 
-	expected := `{"type":"zoracle/EditDataSource","value":{"dataSourceID":"1","description":"description","executable":"ZXhlY3V0YWJsZQ==","fee":[{"amount":"10","denom":"uband"}],"name":"data_source_1","owner":"band1damkuetjcw3c0d","sender":"band1wdjkuer9wgvz7c4y"}}`
+	expected := `{"type":"oracle/EditDataSource","value":{"dataSourceID":"1","description":"description","executable":"ZXhlY3V0YWJsZQ==","fee":[{"amount":"10","denom":"uband"}],"name":"data_source_1","owner":"band1damkuetjcw3c0d","sender":"band1wdjkuer9wgvz7c4y"}}`
 
 	require.Equal(t, expected, string(res))
 }
@@ -405,7 +405,7 @@ func TestMsgCreateOracleScriptGetSignBytes(t *testing.T) {
 	msg := NewMsgCreateOracleScript(owner, "oracle_script_1", "description", []byte("code"), sender)
 	res := msg.GetSignBytes()
 
-	expected := `{"type":"zoracle/CreateOracleScript","value":{"code":"Y29kZQ==","description":"description","name":"oracle_script_1","owner":"band1damkuetjcw3c0d","sender":"band1wdjkuer9wgvz7c4y"}}`
+	expected := `{"type":"oracle/CreateOracleScript","value":{"code":"Y29kZQ==","description":"description","name":"oracle_script_1","owner":"band1damkuetjcw3c0d","sender":"band1wdjkuer9wgvz7c4y"}}`
 
 	require.Equal(t, expected, string(res))
 }
@@ -476,7 +476,7 @@ func TestMsgEditOracleScriptGetSignBytes(t *testing.T) {
 	msg := NewMsgEditOracleScript(1, owner, "oracle_script_1", "description", []byte("code"), sender)
 	res := msg.GetSignBytes()
 
-	expected := `{"type":"zoracle/EditOracleScript","value":{"code":"Y29kZQ==","description":"description","name":"oracle_script_1","oracleScriptID":"1","owner":"band1damkuetjcw3c0d","sender":"band1wdjkuer9wgvz7c4y"}}`
+	expected := `{"type":"oracle/EditOracleScript","value":{"code":"Y29kZQ==","description":"description","name":"oracle_script_1","oracleScriptID":"1","owner":"band1damkuetjcw3c0d","sender":"band1wdjkuer9wgvz7c4y"}}`
 
 	require.Equal(t, expected, string(res))
 }
@@ -525,7 +525,7 @@ func TestMsgAddOracleAddressGetSignBytes(t *testing.T) {
 	msg := NewMsgAddOracleAddress(validator, reporter)
 	res := msg.GetSignBytes()
 
-	expected := `{"type":"zoracle/AddOracleAddress","value":{"reporter":"band1wfjhqmmjw3jhyy3as6w","validator":"bandvaloper1weskc6tyv96x7usd82k92"}}`
+	expected := `{"type":"oracle/AddOracleAddress","value":{"reporter":"band1wfjhqmmjw3jhyy3as6w","validator":"bandvaloper1weskc6tyv96x7usd82k92"}}`
 
 	require.Equal(t, expected, string(res))
 
@@ -576,7 +576,7 @@ func TestMsgRemoveOracleAddressGetSignBytes(t *testing.T) {
 	msg := NewMsgRemoveOracleAddress(validator, reporter)
 	res := msg.GetSignBytes()
 
-	expected := `{"type":"zoracle/RemoveOracleAddress","value":{"reporter":"band1wfjhqmmjw3jhyy3as6w","validator":"bandvaloper1weskc6tyv96x7usd82k92"}}`
+	expected := `{"type":"oracle/RemoveOracleAddress","value":{"reporter":"band1wfjhqmmjw3jhyy3as6w","validator":"bandvaloper1weskc6tyv96x7usd82k92"}}`
 
 	require.Equal(t, expected, string(res))
 
