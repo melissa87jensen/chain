@@ -1,4 +1,4 @@
-package zoracle
+package oracle
 
 import (
 	"encoding/hex"
@@ -6,7 +6,7 @@ import (
 	"math"
 
 	"github.com/bandprotocol/bandchain/chain/owasm"
-	"github.com/bandprotocol/bandchain/chain/x/zoracle/types"
+	"github.com/bandprotocol/bandchain/chain/x/oracle/types"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	channel "github.com/cosmos/cosmos-sdk/x/ibc/04-channel"
 )
@@ -86,7 +86,7 @@ func handleEndBlock(ctx sdk.Context, keeper Keeper) {
 		// Must never overflow because we already checked for overflow above with
 		// gasConsumed + request.ExecuteGas (which is >= gasUsed).
 		if overflow {
-			panic(sdk.ErrorGasOverflow{Descriptor: "zoracle::handleEndBlock: Gas overflow"})
+			panic(sdk.ErrorGasOverflow{Descriptor: "oracle::handleEndBlock: Gas overflow"})
 		}
 
 		if errOwasm != nil {

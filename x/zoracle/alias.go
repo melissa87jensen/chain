@@ -1,8 +1,8 @@
-package zoracle
+package oracle
 
 import (
-	"github.com/bandprotocol/bandchain/chain/x/zoracle/keeper"
-	"github.com/bandprotocol/bandchain/chain/x/zoracle/types"
+	"github.com/bandprotocol/bandchain/chain/x/oracle/keeper"
+	"github.com/bandprotocol/bandchain/chain/x/oracle/types"
 )
 
 const (

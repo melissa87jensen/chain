@@ -1,11 +1,11 @@
-package zoracle
+package oracle
 
 import (
 	"encoding/hex"
 	"fmt"
 
 	"github.com/bandprotocol/bandchain/chain/owasm"
-	"github.com/bandprotocol/bandchain/chain/x/zoracle/types"
+	"github.com/bandprotocol/bandchain/chain/x/oracle/types"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	sdkerrors "github.com/cosmos/cosmos-sdk/types/errors"
 	_ "github.com/cosmos/cosmos-sdk/x/ibc/04-channel"
@@ -31,15 +31,15 @@ func NewHandler(keeper Keeper) sdk.Handler {
 			// sourceChannel is always 10 characters
 			// sourceChannel := string(msg.Calldata[:10])
 			// calldata := hex.EncodeToString(msg.Calldata[10:])
-			// sourceChannelEnd, found := keeper.ChannelKeeper.GetChannel(ctx, "zoracle", sourceChannel)
+			// sourceChannelEnd, found := keeper.ChannelKeeper.GetChannel(ctx, "oracle", sourceChannel)
 			// if !found {
-			// 	return nil, sdkerrors.Wrapf(sdkerrors.ErrUnknownRequest, "unknown channel %s port zoracle", sourceChannel)
+			// 	return nil, sdkerrors.Wrapf(sdkerrors.ErrUnknownRequest, "unknown channel %s port oracle", sourceChannel)
 			// }
 			// destinationPort := sourceChannelEnd.Counterparty.PortID
 			// destinationChannel := sourceChannelEnd.Counterparty.ChannelID
-			// sequence, found := keeper.ChannelKeeper.GetNextSequenceSend(ctx, "zoracle", sourceChannel)
+			// sequence, found := keeper.ChannelKeeper.GetNextSequenceSend(ctx, "oracle", sourceChannel)
 			// if !found {
-			// 	return nil, sdkerrors.Wrapf(sdkerrors.ErrUnknownRequest, "unknown sequence number for channel %s port zoracle", sourceChannel)
+			// 	return nil, sdkerrors.Wrapf(sdkerrors.ErrUnknownRequest, "unknown sequence number for channel %s port oracle", sourceChannel)
 			// }
 
 			// fmt.Println(msg)
@@ -50,7 +50,7 @@ func NewHandler(keeper Keeper) sdk.Handler {
 			// )
 			// fmt.Println(packet.GetBytes())
 			// err := keeper.ChannelKeeper.SendPacket(ctx, channel.NewPacket(packet.GetBytes(),
-			// 	sequence, "zoracle", sourceChannel, destinationPort, destinationChannel,
+			// 	sequence, "oracle", sourceChannel, destinationPort, destinationChannel,
 			// 	1000000000, // Arbitrarily high timeout for now
 			// ))
 			// if err != nil {

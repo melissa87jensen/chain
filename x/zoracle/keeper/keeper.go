@@ -1,7 +1,7 @@
 package keeper
 
 import (
-	"github.com/bandprotocol/bandchain/chain/x/zoracle/types"
+	"github.com/bandprotocol/bandchain/chain/x/oracle/types"
 	"github.com/cosmos/cosmos-sdk/codec"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	"github.com/cosmos/cosmos-sdk/x/bank"
@@ -19,7 +19,7 @@ type Keeper struct {
 	ParamSpace    params.Subspace
 }
 
-// NewKeeper creates a new zoracle Keeper instance.
+// NewKeeper creates a new oracle Keeper instance.
 func NewKeeper(
 	cdc *codec.Codec, key sdk.StoreKey, coinKeeper bank.Keeper,
 	stakingKeeper staking.Keeper, channelKeeper types.ChannelKeeper, paramSpace params.Subspace,
@@ -34,7 +34,7 @@ func NewKeeper(
 	}
 }
 
-// ParamKeyTable returns the parameter key table for zoracle module.
+// ParamKeyTable returns the parameter key table for oracle module.
 func ParamKeyTable() params.KeyTable {
 	return paramtypes.NewKeyTable().RegisterParamSet(&types.Params{})
 }
