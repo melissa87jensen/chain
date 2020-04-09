@@ -3,7 +3,7 @@ package cli
 import (
 	"fmt"
 
-	"github.com/bandprotocol/bandchain/chain/x/zoracle/types"
+	"github.com/bandprotocol/bandchain/chain/x/oracle/types"
 	"github.com/cosmos/cosmos-sdk/client"
 	"github.com/cosmos/cosmos-sdk/client/context"
 	"github.com/cosmos/cosmos-sdk/client/flags"
@@ -13,19 +13,19 @@ import (
 
 // GetQueryCmd returns
 func GetQueryCmd(storeKey string, cdc *codec.Codec) *cobra.Command {
-	zoracleCmd := &cobra.Command{
+	oracleCmd := &cobra.Command{
 		Use:                        types.ModuleName,
-		Short:                      "Querying commands for the zoracle module",
+		Short:                      "Querying commands for the oracle module",
 		DisableFlagParsing:         true,
 		SuggestionsMinimumDistance: 2,
 		RunE:                       client.ValidateCmd,
 	}
-	zoracleCmd.AddCommand(flags.GetCommands(
+	oracleCmd.AddCommand(flags.GetCommands(
 		GetCmdReadRequest(storeKey, cdc),
 		GetCmdPendingRequest(storeKey, cdc),
 	)...)
 
-	return zoracleCmd
+	return oracleCmd
 }
 
 // GetCmdReadRequest queries request by reqID

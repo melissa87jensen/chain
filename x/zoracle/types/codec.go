@@ -17,14 +17,14 @@ func init() {
 
 // RegisterCodec registers concrete types on the Amino codec.
 func RegisterCodec(cdc *codec.Codec) {
-	cdc.RegisterConcrete(MsgRequestData{}, "zoracle/Request", nil)
-	cdc.RegisterConcrete(MsgReportData{}, "zoracle/Report", nil)
-	cdc.RegisterConcrete(MsgCreateDataSource{}, "zoracle/CreateDataSource", nil)
-	cdc.RegisterConcrete(MsgEditDataSource{}, "zoracle/EditDataSource", nil)
-	cdc.RegisterConcrete(MsgCreateOracleScript{}, "zoracle/CreateOracleScript", nil)
-	cdc.RegisterConcrete(MsgEditOracleScript{}, "zoracle/EditOracleScript", nil)
-	cdc.RegisterConcrete(MsgAddOracleAddress{}, "zoracle/AddOracleAddress", nil)
-	cdc.RegisterConcrete(MsgRemoveOracleAddress{}, "zoracle/RemoveOracleAddress", nil)
-	cdc.RegisterConcrete(OracleRequestPacketData{}, "zoracle/OracleRequestPacketData", nil)
-	cdc.RegisterConcrete(OracleResponsePacketData{}, "zoracle/OracleResponsePacketData", nil)
+	cdc.RegisterConcrete(MsgRequestData{}, "oracle/Request", nil)
+	cdc.RegisterConcrete(MsgReportData{}, "oracle/Report", nil)
+	cdc.RegisterConcrete(MsgCreateDataSource{}, "oracle/CreateDataSource", nil)
+	cdc.RegisterConcrete(MsgEditDataSource{}, "oracle/EditDataSource", nil)
+	cdc.RegisterConcrete(MsgCreateOracleScript{}, "oracle/CreateOracleScript", nil)
+	cdc.RegisterConcrete(MsgEditOracleScript{}, "oracle/EditOracleScript", nil)
+	cdc.RegisterConcrete(MsgAddOracleAddress{}, "oracle/AddOracleAddress", nil)
+	cdc.RegisterConcrete(MsgRemoveOracleAddress{}, "oracle/RemoveOracleAddress", nil)
+	cdc.RegisterConcrete(OracleRequestPacketData{}, "oracle/OracleRequestPacketData", nil)
+	cdc.RegisterConcrete(OracleResponsePacketData{}, "oracle/OracleResponsePacketData", nil)
 }
