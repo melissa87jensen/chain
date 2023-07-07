@@ -38,7 +38,7 @@ func TestParseEvent(t *testing.T) {
 			"Cannot find event with type",
 		},
 		{
-			"wrong event value",
+			"invalid value",
 			sdk.NewABCIMessageLog(0, "", sdk.Events{
 				sdk.NewEvent(
 					types.EventTypeRound1Success,
